@@ -8,9 +8,16 @@ The objective is to understand customer purchasing patterns, spending behaviour,
 
 The project follows an end-to-end data analytics workflow using Python, PostgreSQL, and Power BI, transforming raw data into meaningful business insights and recommendations.
 
+## Key Insights
+
+- **Subscriptions show no spend uplift.** Subscribers and non-subscribers spend almost the same per purchase ($59.49 vs $59.87), and non-subscribers generate about 73% of total revenue ($170,436 of $233,081).
+- **Discounts are heavily used on certain items.** Hats, sneakers, coats, sweaters and pants have discount rates of 47-50%, which is a margin risk worth reviewing.
+- **Differences between groups are small.** Express vs Standard shipping differs by about $2 per purchase, and revenue across the four age groups ranges only from $55,763 to $62,143. These differences were not tested for statistical significance.
+- **Repeat buying is high regardless of subscription.** About 91% of subscribers and 88% of non-subscribers are repeat buyers (more than five previous purchases).
+
 ## 2. Dataset
 
-**Dataset:** `customer_shopping_behavior.csv`
+customer_shopping_behavior.csv.xlsx (public Kaggle dataset, "Customer Shopping Trends Dataset")
 
 **Dataset Summary:**
 - Total Records: 3,900
@@ -114,7 +121,7 @@ The following findings were obtained from PostgreSQL queries and Power BI analys
 - Male customers generated total revenue of **$157,890**.
 - Female customers generated total revenue of **$75,191**.
 
-Male customers contributed a higher share of the recorded revenue.
+Male customers contributed a higher share of the recorded revenue. This largely reflects the larger number of male customers in the dataset; compare average spend per customer before drawing conclusions.
 
 ### 2. High-Spending Discount Users
 
@@ -171,7 +178,7 @@ Hat had the highest percentage of discounted purchases.
 | Returning | 701 |
 | New | 83 |
 
-The Loyal segment represented the largest customer group.
+Segments are based on previous purchases: New = 1, Returning = 2-10, Loyal = 11 or more. Loyal is the largest group (about 80% of customers) because a cutoff of 10 places most customers in it. Tighter cutoffs would separate customers more usefully.
 
 ### 8. Top Purchased Products by Category
 
@@ -196,14 +203,14 @@ Among records classified as repeat buyers with more than five purchases:
 - Non-subscribers: 2,518
 - Subscribers: 958
 
-This comparison highlights an opportunity to explore subscription engagement among repeat buyers.
+About 91% of subscribers (958 of 1,053) and 88% of non-subscribers (2,518 of 2,847) are repeat buyers, so subscription status makes little difference to repeat buying.
 
 ### 10. Revenue by Age Group
 
 | Age Group | Total Revenue |
 |---|---:|
 | Young Adult | $62,143 |
-| Middle-aged | $59,197 |
+| Middle-Age | $59,197 |
 | Adult | $55,978 |
 | Senior | $55,763 |
 
@@ -228,25 +235,25 @@ An interactive Power BI dashboard was developed to present the findings visually
 
 Based on the analysis, the following recommendations were identified:
 
-**1. Boost Subscriptions**
+**1. Test before expanding subscriptions**
 
-Promote exclusive benefits and subscription incentives to encourage more customers to subscribe.
+Subscribers do not spend more than non-subscribers, so run a small A/B test on subscription benefits before investing in promotion.
 
-**2. Customer Loyalty Programs**
+**2. Audit the discount policy**
 
-Reward repeat buyers and develop loyalty campaigns to strengthen long-term customer engagement.
+Nearly half of purchases of hats, sneakers and coats use a discount. Measure whether discounts increase volume or only reduce margin.
 
-**3. Review Discount Policy**
+**3. Build loyalty on purchase frequency**
 
-Evaluate discount strategies to balance increased purchases with profitability and margin control.
+Subscription status does not predict repeat buying, so reward frequency of purchase rather than membership alone.
 
-**4. Product Positioning**
+**4. Feature top-rated and top-selling products**
 
-Highlight highly rated and frequently purchased products in marketing campaigns.
+Highlight items such as gloves, sandals, jewelry and blouses in marketing campaigns.
 
-**5. Targeted Marketing**
+**5. Treat shipping and age-group differences as low priority**
 
-Focus marketing efforts on high-revenue age groups and customers using Express shipping.
+The gaps are small and untested, so confirm them with a statistical test before targeting campaigns around them.
 
 ## 8. Project Deliverables
 
@@ -254,7 +261,6 @@ Focus marketing efforts on high-revenue age groups and customers using Express s
 - Cleaned customer shopping dataset.
 - PostgreSQL database and SQL queries.
 - Interactive Power BI dashboard (`.pbix`).
-- Project analysis report (PDF).
 - Gamma presentation (PPT).
 
 ## 9. How to Run the Project
@@ -269,13 +275,13 @@ Focus marketing efforts on high-revenue age groups and customers using Express s
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/mohammedaaqibmohiuddin07/Customer_behavior_Analysis.git
 ```
 
 Navigate to the project directory:
 
 ```bash
-cd customer-shopping-behavior-analysis
+cd Customer_behavior_Analysis
 ```
 
 ### Step 2: Create a Virtual Environment
@@ -293,15 +299,12 @@ Activate it on Windows:
 ### Step 3: Install Dependencies
 
 ```bash
-pip install pandas numpy sqlalchemy psycopg2-binary matplotlib seaborn
+pip install pandas numpy sqlalchemy psycopg2-binary openpyxl
 ```
 
 ### Step 4: Run Python Analysis
 
-Navigate to the folder containing the Python script and dataset:
-
 ```bash
-cd Project
 python customer_shopping_behavior_analysis.py
 ```
 
@@ -326,9 +329,9 @@ python customer_shopping_behavior_analysis.py
 - Refresh the data connection if required.
 - Explore the dashboard using the interactive slicers and filters.
 
-### Step 8: Review Project Report & Presentation
+### Step 8: Review the Presentation
 
-Open the PDF report and Gamma presentation to review the analysis process, key findings, dashboard and business recommendations.
+Open Customer-Shopping-Behavior-Analysis.pptx to review the analysis process, key findings, dashboard and business recommendations.
 
 ## 10. Conclusion
 
