@@ -8,6 +8,8 @@ The objective is to understand customer purchasing patterns, spending behaviour,
 
 The project follows an end-to-end data analytics workflow using Python, PostgreSQL, and Power BI, transforming raw data into meaningful business insights and recommendations.
 
+**Note:** I built the core workflow (cleaning, SQL queries, dashboard and presentation) by following the tutorial ["COMPLETE Data Analytics Portfolio Project in 6 EASY Steps"](https://www.youtube.com/watch?v=5PrZvPeUw60) by Amlan Mohanty. I then extended it by verifying the findings myself, including the gender revenue comparison, the subscriber and repeat-buyer analysis, and revised recommendations, and by fixing bugs in the script.
+
 ## Key Insights
 
 - **Subscriptions show no spend uplift.** Subscribers and non-subscribers spend almost the same per purchase ($59.49 vs $59.87), and non-subscribers generate about 73% of total revenue ($170,436 of $233,081).
