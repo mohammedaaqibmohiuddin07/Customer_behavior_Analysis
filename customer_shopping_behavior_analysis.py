@@ -3,7 +3,7 @@ import os
 
 print("Current directory:", os.getcwd())
 
-df = pd.read_csv('Project/customer_shopping_behavior.csv')
+df = pd.read_excel('customer_shopping_behavior.csv.xlsx')
 
 print(df.head())
 df.info()
@@ -32,7 +32,7 @@ df['purchase_frequency_days'] = df['frequency_of_purchases'].map(frequency_mappi
 df[['purchase_frequency_days','frequency_of_purchases']].head(10)
 df[['discount_applied','promo_code_used']].head(10)
 (df['discount_applied'] == df['promo_code_used']).all()
-df.drop('promo_code_used',axis=1)
+df = df.drop('promo_code_used', axis=1)
 df.columns
 
 from sqlalchemy import create_engine, URL
